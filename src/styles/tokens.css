@@ -1,0 +1,123 @@
+/* ==========================================================================
+   PEVLEN Design Tokens — Deep Black, Silver-White & Restrained Electric Blue
+   Primitives (--p-*) are mapped strictly into semantic role tokens.
+   ========================================================================== */
+
+:root {
+  /* Primitive Palette — Deep Black & Charcoal (Primary Brand Identity) */
+  --p-black-950: #04060a;
+  --p-charcoal-900: #090c12;
+  --p-charcoal-850: #0d121a;
+  --p-charcoal-800: #131a26;
+  --p-charcoal-750: #1a2333;
+  --p-steel-700: #1c2536;
+  --p-steel-600: #2b384e;
+  --p-steel-500: #63728a;
+  --p-silver-400: #8794aa;
+  --p-silver-300: #aeb8c9;
+  --p-silver-100: #f4f7fb;
+  --p-silver-200: #e2e8f2;
+
+  /* Restrained Electric Blue & Product Signatures */
+  --p-eblue-300: #5c9dff;
+  --p-eblue-900: #0f1f3d;
+
+  --p-teal-300: #34cbb8;
+  --p-teal-900: #0e2624;
+
+  --p-amber-300: #f6ad3c;
+  --p-amber-900: #291e0d;
+
+  --p-crimson-300: #f97066;
+  --p-crimson-900: #2c1416;
+
+  /* Typography Families (Self-hosted offline WOFF2 via @fontsource) */
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.75rem, 2.8vw, 2.375rem);
+  --text-3xl: clamp(2.125rem, 3.8vw, 3.125rem);
+  --text-display: clamp(2.5rem, 5.2vw, 4.375rem);
+
+  /* Spatial System */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-section: clamp(4.5rem, 7.5vw, 7.25rem);
+
+  /* Layout Metrics */
+  --container-max: 76rem;
+  --gutter-inline: clamp(1.25rem, 4vw, 2.75rem);
+  --header-height: 4.25rem;
+
+  /* Concentric Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* Motion Tokens */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+
+  /* Permanent PEVLEN Dark Appearance — Deep Black, Silver-White & Restrained Electric Blue */
+  color-scheme: dark;
+  --bg-canvas: var(--p-black-950);
+  --bg-subtle: var(--p-charcoal-900);
+  --bg-surface: var(--p-charcoal-850);
+  --bg-inset: var(--p-charcoal-800);
+  --bg-elevated: var(--p-charcoal-750);
+  --bg-header: rgba(4, 6, 10, 0.8);
+
+  --border-subtle: var(--p-steel-700);
+  --border-strong: var(--p-steel-600);
+  --border-control: var(--p-steel-500);
+  --image-outline: oklch(1 0 0 / 0.1);
+
+  --text-primary: var(--p-silver-100);
+  --text-secondary: var(--p-silver-300);
+  --text-muted: var(--p-silver-400);
+
+  --action-primary: var(--p-silver-100);
+  --on-action-primary: var(--p-black-950);
+  --action-primary-hover: var(--p-silver-200);
+
+  --focus-ring: var(--p-eblue-300);
+  --accent-signal: var(--p-eblue-300);
+  --accent-signal-soft: var(--p-eblue-900);
+  --accent-signal-border: rgba(92, 157, 255, 0.3);
+
+  --product-kestlo: var(--p-teal-300);
+  --product-kestlo-soft: var(--p-teal-900);
+  --product-kestlo-border: rgba(52, 203, 184, 0.28);
+
+  --product-repropack: var(--p-eblue-300);
+  --product-repropack-soft: var(--p-eblue-900);
+  --product-repropack-border: rgba(92, 157, 255, 0.3);
+
+  --status-warning: var(--p-amber-300);
+  --status-warning-soft: var(--p-amber-900);
+  --status-error: var(--p-crimson-300);
+  --status-error-soft: var(--p-crimson-900);
+
+  --shadow-elevated: 0 1px 2px rgba(0, 0, 0, 0.45), 0 20px 48px -16px rgba(0, 0, 0, 0.65);
+}

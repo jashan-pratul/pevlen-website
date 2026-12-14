@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="pevlen-silver-hi" x1="12" y1="14" x2="54" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B9C8DD"/>
+      <stop offset="55%" stop-color="#EEF4FC"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="pevlen-silver-lo" x1="10" y1="52" x2="36" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#DCE7F7"/>
+      <stop offset="100%" stop-color="#9BB0CC"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#05070C"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" stroke="#4D8EFF" stroke-opacity="0.32" stroke-width="1.5"/>
+  <g transform="translate(8.2, 13.4) scale(0.138)">
+    <path
+      d="M130.19 4.0L311.0 3.72L320.0 4.7L326.86 7.0L333.69 11.0L338.0 15.26L341.25 20.0L344.49 31.0L343.46 44.0L340.36 53.0L335.38 63.0L326.0 75.19L318.0 82.12L311.0 86.12L304.0 89.24L296.0 91.29L62.0 91.72L60.97 91.0L61.38 90.0L85.65 39.0L90.77 30.0L99.0 20.4L107.0 13.68L119.0 7.1Z"
+      fill="url(#pevlen-silver-hi)"
+    />
+    <path
+      d="M181.52 109.0L182.97 109.0L181.18 114.0L146.42 186.0L139.11 198.0L127.83 210.0L109.0 221.16L11.0 259.14L5.0 261.35L3.35 261.0L46.75 171.0L51.62 164.0L57.3 158.0L69.0 149.71L83.0 142.79L142.0 121.77Z"
+      fill="url(#pevlen-silver-lo)"
+    />
+  </g>
+</svg>

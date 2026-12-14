@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <radialGradient id="og-horizon-glow" cx="50%" cy="108%" r="68%" fx="50%" fy="102%">
+      <stop offset="0%" stop-color="#6EB2FF" stop-opacity="0.52"/>
+      <stop offset="32%" stop-color="#1D5FD6" stop-opacity="0.24"/>
+      <stop offset="72%" stop-color="#050811" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="og-silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C8D6E8"/>
+      <stop offset="50%" stop-color="#F6F9FE"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="og-arc" x1="120" y1="560" x2="1080" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D5FD6" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#5B9EFF" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#DCEBFF" stop-opacity="0.95"/>
+      <stop offset="75%" stop-color="#5B9EFF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#1D5FD6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#030509"/>
+  <rect width="1200" height="630" fill="url(#og-horizon-glow)"/>
+
+  <!-- Subtle orbital horizon arc -->
+  <path d="M-80 620 Q600 470 1280 620" stroke="url(#og-arc)" stroke-width="2.5" fill="none"/>
+  <path d="M-80 623 Q600 473 1280 623" fill="#040812" fill-opacity="0.85"/>
+
+  <!-- Official PEVLEN Two-Part Emblem + Wordmark (traced directly from approved artwork) -->
+  <g transform="translate(274, 198) scale(0.452)">
+    <path
+      d="M130.19 4.0L311.0 3.72L320.0 4.7L326.86 7.0L333.69 11.0L338.0 15.26L341.25 20.0L344.49 31.0L343.46 44.0L340.36 53.0L335.38 63.0L326.0 75.19L318.0 82.12L311.0 86.12L304.0 89.24L296.0 91.29L62.0 91.72L60.97 91.0L61.38 90.0L85.65 39.0L90.77 30.0L99.0 20.4L107.0 13.68L119.0 7.1Z"
+      fill="url(#og-silver)"
+    />
+    <path
+      d="M181.52 109.0L182.97 109.0L181.18 114.0L146.42 186.0L139.11 198.0L127.83 210.0L109.0 221.16L11.0 259.14L5.0 261.35L3.35 261.0L46.75 171.0L51.62 164.0L57.3 158.0L69.0 149.71L83.0 142.79L142.0 121.77Z"
+      fill="url(#og-silver)"
+    />
+    <path
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M450.87 64.0L520.0 64.0L533.0 65.54L542.0 68.46L551.0 73.8L558.39 83.0L561.49 93.0L561.5 100.0L560.25 105.0L556.5 112.0L549.0 119.33L541.0 123.39L534.0 125.41L525.0 126.56L471.42 127.0L470.76 128.0L470.8 164.0L469.0 165.27L451.0 165.29L449.62 164.0L449.63 65.0Z M471.15 82.0L472.0 81.33L526.0 81.49L532.0 83.43L536.6 87.0L539.48 92.0L540.25 97.0L539.1 101.0L536.0 105.4L532.0 108.17L525.0 110.24L472.0 110.55L471.11 109.0Z M627.98 64.0L728.03 64.0L728.65 73.0L728.0 81.19L650.0 81.32L649.24 82.0L649.19 103.0L650.0 104.64L718.0 104.54L718.66 106.0L718.0 121.12L650.0 121.36L649.26 122.0L649.19 143.0L650.0 147.47L728.0 147.5L728.62 149.0L728.1 165.0L628.0 165.0L627.33 164.0L627.27 65.0Z M787.49 64.0L809.0 64.0L810.74 65.0L853.91 144.0L855.0 144.3L900.0 64.14L921.0 63.93L922.27 65.0L866.51 164.0L865.0 165.2L854.0 165.24L844.0 165.06L842.78 164.0L786.67 65.0Z M981.93 64.0L1001.0 63.83L1002.51 65.0L1002.78 147.0L1076.0 147.46L1076.8 152.0L1076.16 165.0L981.73 165.0L981.02 164.0L981.07 65.0Z M1140.59 64.0L1238.0 63.86L1239.0 64.45L1239.31 80.0L1238.0 81.35L1161.0 81.77L1160.84 103.0L1162.0 104.57L1229.0 104.58L1229.58 112.0L1229.5 120.0L1228.0 121.36L1162.0 121.31L1161.06 122.0L1161.03 146.0L1162.0 147.39L1239.0 147.48L1240.27 148.0L1240.43 149.0L1240.0 164.64L1140.0 164.92L1139.63 65.0Z M1314.5 64.0L1333.0 64.4L1415.0 137.94L1415.64 137.0L1415.62 65.0L1417.0 63.9L1436.04 64.0L1436.7 65.0L1436.77 85.0L1436.33 165.0L1416.0 165.25L1414.0 164.33L1332.0 90.66L1331.26 96.0L1331.18 164.0L1330.0 165.1L1311.0 164.88L1310.28 164.0L1310.21 65.0L1311.0 64.22Z"
+      fill="#F5F8FC"
+    />
+  </g>
+
+  <text x="600" y="388" text-anchor="middle" fill="#EFF4FB" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="500" letter-spacing="-0.4">Independent software. Built for permanence.</text>
+  <text x="600" y="432" text-anchor="middle" fill="#8E9BB0" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400">Useful, thoughtfully designed and reliable digital products.</text>
+</svg>

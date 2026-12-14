@@ -1,0 +1,32 @@
+{
+  "name": "pevlen-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Official website of PEVLEN — an independent software company building useful, reliable digital products.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build:client": "vite build --outDir dist",
+    "build:ssr": "vite build --ssr src/entry-server.tsx --outDir .ssr-temp",
+    "build": "tsc --noEmit && npm run build:client && npm run build:ssr && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/instrument-sans": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
