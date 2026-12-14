@@ -9,7 +9,8 @@ export type RoutePath =
   | '/contact'
   | '/privacy'
   | '/privacy/kestlo'
-  | '/terms';
+  | '/terms'
+  | '/terms/kestlo';
 
 export interface RouteMeta {
   readonly path: RoutePath;
@@ -58,7 +59,7 @@ export const ROUTES: readonly RouteMeta[] = [
     path: '/contact',
     title: 'Contact — PEVLEN',
     description:
-      'Contact PEVLEN for company inquiries, product feedback, technical questions, or responsible security and privacy disclosures.',
+      'Contact PEVLEN support at pevlen.support@gmail.com for product questions, technical issues, bug reports, Kestlo support, and general assistance.',
     ogType: 'website',
   },
   {
@@ -80,6 +81,13 @@ export const ROUTES: readonly RouteMeta[] = [
     title: 'Terms of Service — PEVLEN',
     description:
       'Terms of Service governing use of the PEVLEN website and software products published by PEVLEN.',
+    ogType: 'article',
+  },
+  {
+    path: '/terms/kestlo',
+    title: 'Kestlo Terms of Service — PEVLEN',
+    description:
+      'Terms of Service for the Kestlo Android document utility application (com.pevlen.kestlo), published by PEVLEN.',
     ogType: 'article',
   },
 ] as const;

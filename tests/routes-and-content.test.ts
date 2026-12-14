@@ -88,23 +88,36 @@ describe('SSR Pre-render, Asset Integration & Founder Anonymity Verification', (
     }
   });
 
-  it('enforces complete founder anonymity across config and all pre-rendered pages', () => {
-    expect(COMPANY.contact.email).toBeNull();
+  it('enforces founder anonymity while exposing official support contact and Kestlo legal routes', () => {
+    expect(COMPANY.contact.email).toBe('pevlen.support@gmail.com');
     expect(COMPANY.contact.postalAddress).toBeNull();
     expect(COMPANY.contact.telephone).toBeNull();
 
     const configDump = JSON.stringify({ COMPANY, PRODUCTS }).toLowerCase();
     expect(configDump).not.toContain('jashan');
     expect(configDump).not.toContain('pratul');
-    expect(configDump).not.toContain('gmail.com');
+    expect(configDump).not.toContain('jashanpratul@gmail.com');
 
     for (const route of [...ROUTES.map((r) => r.path), '/404']) {
       const htmlLower = renderRoute(route).toLowerCase();
       expect(htmlLower).not.toContain('jashan');
       expect(htmlLower).not.toContain('pratul');
-      expect(htmlLower).not.toContain('gmail.com');
+      expect(htmlLower).not.toContain('jashanpratul@gmail.com');
       expect(htmlLower).not.toContain('repropack.vercel.app');
     }
+
+    const contactHtml = renderRoute('/contact');
+    expect(contactHtml).toContain('mailto:pevlen.support@gmail.com');
+    expect(contactHtml).toContain('Email Support');
+    expect(contactHtml).toContain('Kestlo Android support');
+    expect(contactHtml).not.toContain('Compose an inquiry');
+
+    const kestloTermsHtml = renderRoute('/terms/kestlo');
+    expect(kestloTermsHtml).toContain('Kestlo Terms of Service');
+    expect(kestloTermsHtml).toContain('com.pevlen.kestlo');
+    expect(kestloTermsHtml).toContain('mailto:pevlen.support@gmail.com');
+    expect(kestloTermsHtml).toContain('href="/privacy/kestlo"');
+    expect(kestloTermsHtml).toContain('https://www.pevlen.com/privacy/kestlo');
   });
 
   it('maintains source-verified technical disclosures on Kestlo Privacy Policy and ReproPack pages', () => {

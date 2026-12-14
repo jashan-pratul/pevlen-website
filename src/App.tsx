@@ -5,6 +5,7 @@ import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { KestloPage } from './pages/KestloPage';
 import { KestloPrivacyPage } from './pages/KestloPrivacyPage';
+import { KestloTermsPage } from './pages/KestloTermsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { ProductsPage } from './pages/ProductsPage';
@@ -33,6 +34,8 @@ function RouteSwitch() {
       return <KestloPrivacyPage />;
     case '/terms':
       return <TermsPage />;
+    case '/terms/kestlo':
+      return <KestloTermsPage />;
     default:
       return <NotFoundPage />;
   }

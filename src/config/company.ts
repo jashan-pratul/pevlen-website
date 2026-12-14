@@ -22,11 +22,8 @@ export const COMPANY = {
   positioning:
     'An independent software company building useful, thoughtfully designed and reliable digital products.',
   contact: {
-    /**
-     * Verified company email address. Kept null until an official @pevlen.com address is
-     * provisioned so personal addresses are never publicly exposed.
-     */
-    email: null as string | null,
+    /** Official PEVLEN product support and enquiries email address. */
+    email: 'pevlen.support@gmail.com' as string | null,
     /** Leave null rather than inventing unverified physical address or telephone details. */
     postalAddress: null as string | null,
     telephone: null as string | null,
