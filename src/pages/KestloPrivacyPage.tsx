@@ -1,18 +1,26 @@
 import { COMPANY, PRODUCTS } from '../config/company';
-import { IconArrowLeft, KestloMark } from '../components/Icons';
+import { IconArrowLeft, IconMail, KestloMark } from '../components/Icons';
 import { AppLink, KeyValueLedger, SectionEyebrow, SpecBar } from '../components/Primitives';
 
+const KESTLO_PRIVACY_EFFECTIVE_DATE = 'December 28, 2026';
+const KESTLO_EFFECTIVE_VERSION = 'Kestlo 1.0.1 (com.pevlen.kestlo)';
+const KESTLO_CANONICAL_PRIVACY_URL = 'https://www.pevlen.com/privacy/kestlo';
+const SUPPORT_EMAIL = 'pevlen.support@gmail.com';
+
 const KESTLO_TOC = [
-  { id: 'summary', label: '1. Technical summary' },
-  { id: 'permissions', label: '2. Android permissions & backup' },
-  { id: 'file-access', label: '3. How files are accessed & shared' },
-  { id: 'local-storage', label: '4. Local on-device data & retention' },
-  { id: 'libraries', label: '5. Bundled libraries & SDK audit' },
-  { id: 'distribution', label: '6. App store distribution' },
-  { id: 'controls-contact', label: '7. User controls & contact' },
+  { id: 'summary', label: '1. On-device processing & network isolation' },
+  { id: 'permissions', label: '2. Permissions & backup exclusions' },
+  { id: 'file-access', label: '3. System picker access & external exports' },
+  { id: 'temporary-cache', label: '4. Temporary workspace & 2-hour cache' },
+  { id: 'persistent-storage', label: '5. Persistent storage & retained copies' },
+  { id: 'controls', label: '6. Deleting local data & retained copies' },
+  { id: 'libraries-families', label: '7. Bundled libraries, Families & stores' },
+  { id: 'contact', label: '8. Contact & canonical policy URL' },
 ] as const;
 
 export function KestloPrivacyPage() {
+  const contactEmail = COMPANY.contact.email ?? SUPPORT_EMAIL;
+
   return (
     <>
       <section className="arch-band arch-section arch-section--compact">
@@ -24,10 +32,18 @@ export function KestloPrivacyPage() {
             </AppLink>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem', marginBlockEnd: 'var(--space-4)' }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.875rem',
+              marginBlockEnd: 'var(--space-4)',
+            }}
+          >
             <KestloMark size={42} />
-            <div>
-              <span className="tech-pill tech-pill--kestlo">com.pevlen.kestlo</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <span className="tech-pill tech-pill--kestlo">{PRODUCTS.kestlo.identifier}</span>
+              <span className="tech-pill">Version 1.0.1</span>
             </div>
           </div>
 
@@ -35,14 +51,18 @@ export function KestloPrivacyPage() {
           <h1>Kestlo privacy policy</h1>
           <p className="hero-lead">
             Implementation-verified privacy disclosure for the Kestlo Android application, published
-            by {COMPANY.name}.
+            by {COMPANY.wordmark}.
           </p>
           <p
             className="mono tabular"
-            style={{ marginBlockStart: 'var(--space-4)', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}
+            style={{
+              marginBlockStart: 'var(--space-4)',
+              fontSize: 'var(--text-xs)',
+              color: 'var(--text-muted)',
+            }}
           >
-            Effective date: {COMPANY.legal.effectiveDate} · Applies to package ID:{' '}
-            {PRODUCTS.kestlo.identifier}
+            Effective date: {KESTLO_PRIVACY_EFFECTIVE_DATE} · Effective version:{' '}
+            {KESTLO_EFFECTIVE_VERSION} · Developer: {COMPANY.wordmark}
           </p>
 
           <div style={{ marginBlockStart: 'var(--space-8)' }}>
@@ -51,7 +71,7 @@ export function KestloPrivacyPage() {
                 { label: 'Network permissions', value: 'None (0 INTERNET)' },
                 { label: 'Storage permissions', value: 'None (System SAF grants)' },
                 { label: 'Analytics / Ads SDKs', value: 'None bundled' },
-                { label: 'Cloud Auto Backup', value: 'Disabled (allowBackup=false)' },
+                { label: 'Backup & transfer', value: 'Disabled (cloud & device)' },
               ]}
             />
           </div>
@@ -76,34 +96,37 @@ export function KestloPrivacyPage() {
 
             <div className="legal-prose">
               <section id="summary" className="legal-clause">
-                <h2>1. Technical summary</h2>
+                <h2>1. On-device processing &amp; network isolation</h2>
                 <p>
-                  <strong>Kestlo</strong> (<code className="mono">com.pevlen.kestlo</code>) is an
-                  offline-first Android utility for PDF compression, batch PDF compression, photo and
-                  signature resizing, PDF merging, page organization, and document specification
-                  presets.
+                  <strong>Kestlo</strong> (<code className="mono">com.pevlen.kestlo</code>),
+                  published by <strong>{COMPANY.wordmark}</strong>, processes PDFs and images
+                  locally on your Android device—covering target-size PDF compression, batch PDF
+                  compression, photo and signature resizing, PDF merging, page editing and
+                  organization, and form specification presets.
                 </p>
                 <p>
-                  Kestlo does <strong>not</strong> collect, transmit, upload, or sell your documents,
-                  photos, signatures, personal identity data, usage analytics, or crash telemetry.
-                  All document and image processing executes locally on your Android device. Kestlo
-                  has no user accounts and connects to no Pevlen or third-party servers.
+                  Kestlo’s Android manifest requests no <code className="mono">INTERNET</code> or
+                  broad storage permissions, and the application includes no advertising, analytics,
+                  crash-reporting, or cloud-upload SDKs. Kestlo has no user accounts and does{' '}
+                  <strong>not</strong> collect, transmit, upload, or sell your documents, photos,
+                  signatures, personal details, location, or device identifiers to{' '}
+                  {COMPANY.wordmark} or third-party servers.
                 </p>
               </section>
 
               <section id="permissions" className="legal-clause">
-                <h2>2. Android permissions & cloud backup posture</h2>
+                <h2>2. Android permissions &amp; cloud/transfer exclusions</h2>
                 <p>
                   Kestlo’s source and merged <code className="mono">AndroidManifest.xml</code> are
-                  architected under a strict zero-runtime-permission model:
+                  architected under a zero-runtime-permission model:
                 </p>
                 <ul className="legal-list">
                   <li>
                     <strong>No network permissions:</strong> Kestlo does not declare{' '}
                     <code className="mono">android.permission.INTERNET</code> or{' '}
-                    <code className="mono">android.permission.ACCESS_NETWORK_STATE</code>. The
-                    Android operating system prevents applications without{' '}
-                    <code className="mono">INTERNET</code> permission from opening network sockets.
+                    <code className="mono">android.permission.ACCESS_NETWORK_STATE</code>. Android
+                    prevents applications without <code className="mono">INTERNET</code> permission
+                    from opening network sockets.
                   </li>
                   <li>
                     <strong>No broad storage or gallery permissions:</strong> Kestlo does not
@@ -121,18 +144,21 @@ export function KestloPrivacyPage() {
                     identifier permissions.
                   </li>
                   <li>
-                    <strong>Cloud Auto Backup disabled:</strong> Kestlo explicitly sets{' '}
-                    <code className="mono">android:allowBackup="false"</code> in{' '}
-                    <code className="mono">AndroidManifest.xml</code> so that temporary document
-                    copies, recent export metadata, and local preferences are not automatically
-                    uploaded to cloud device-backup services.
+                    <strong>Cloud auto-backup &amp; device-transfer extraction disabled:</strong>{' '}
+                    Kestlo sets <code className="mono">android:allowBackup=&quot;false&quot;</code>{' '}
+                    and excludes all private app storage domains in both{' '}
+                    <code className="mono">data_extraction_rules.xml</code> (cloud backup and
+                    device-to-device transfer) and <code className="mono">full_backup_rules.xml</code>{' '}
+                    so temporary files, retained export copies, recent export history, custom
+                    presets, and local settings are not automatically uploaded or extracted off
+                    device.
                   </li>
                 </ul>
                 <p style={{ fontSize: 'var(--text-xs)' }}>
                   Note: The merged Android build includes only AndroidX Core’s standard internal
                   signature-level broadcast protection permission (
                   <code className="mono">DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>), which
-                  grants zero access to user data or networks. Inside Kestlo’s Settings screen, the
+                  grants zero access to user files or networks. Inside Kestlo’s Settings screen, the
                   app inspects its own installed package permissions via Android’s{' '}
                   <code className="mono">PackageManager</code> so you can verify local-only status on
                   your device.
@@ -140,95 +166,91 @@ export function KestloPrivacyPage() {
               </section>
 
               <section id="file-access" className="legal-clause">
-                <h2>3. How files are accessed, saved, and shared</h2>
+                <h2>3. System picker access &amp; external exports</h2>
                 <ul className="legal-list">
                   <li>
-                    <strong>Importing files:</strong> Kestlo opens files exclusively when you select
-                    them through Android’s system Storage Access Framework picker (
+                    <strong>Importing files:</strong> Kestlo opens only the individual PDFs or
+                    images you select through the Android system document picker (
                     <code className="mono">ActivityResultContracts.OpenDocument</code> /{' '}
                     <code className="mono">GetMultipleContents</code>) or the Android system Photo
-                    Picker. Android grants Kestlo temporary read access strictly to the specific URI
-                    you picked.
+                    Picker, enforcing a <code className="mono">250 MB</code> per-file streaming
+                    import limit and never modifying or deleting your original source files.
                   </li>
                   <li>
-                    <strong>Saving files:</strong> Exported PDFs, images, and ZIP archives are
-                    written only to the destination URI you choose via Android’s system save dialog (
-                    <code className="mono">CreateDocument</code>). Kestlo never overwrites or mutates
-                    your original source files.
+                    <strong>EXIF metadata stripping on resized images:</strong> Resized JPEG and PNG
+                    exports re-encode pixel data locally without copying embedded camera or GPS EXIF
+                    metadata.
                   </li>
                   <li>
-                    <strong>Sharing files:</strong> When you explicitly invoke the Share action,
-                    Kestlo exposes only the specific staged export file inside{' '}
-                    <code className="mono">cacheDir/kestlo_exports/</code> via{' '}
+                    <strong>Saving &amp; sharing files:</strong> Processed files leave Kestlo’s
+                    private app storage only when you save them to a chosen folder via Android’s
+                    system save dialog (<code className="mono">CreateDocument</code>) or explicitly
+                    share/open them with another app through Android’s system chooser. When sharing
+                    or opening an export, Kestlo exposes only that specific exported file from{' '}
+                    <code className="mono">cacheDir/kestlo_exports/</code> or{' '}
+                    <code className="mono">filesDir/kestlo_saved_exports/</code> via{' '}
                     <code className="mono">androidx.core.content.FileProvider</code> (
-                    <code className="mono">android:exported="false"</code>) with a one-time{' '}
-                    <code className="mono">FLAG_GRANT_READ_URI_PERMISSION</code> to the target app
-                    you choose in the Android Share sheet. Once shared to another app, that third-party
-                    app handles the file under its own privacy policy.
+                    <code className="mono">android:exported=&quot;false&quot;</code>) with a
+                    one-time <code className="mono">FLAG_GRANT_READ_URI_PERMISSION</code> to the
+                    target app you select. Once shared to another app, that third-party app handles
+                    the file under its own privacy policy.
                   </li>
                 </ul>
               </section>
 
-              <section id="local-storage" className="legal-clause">
-                <h2>4. Local on-device data & retention</h2>
+              <section id="temporary-cache" className="legal-clause">
+                <h2>4. Temporary workspace &amp; 2-hour cache cleanup</h2>
                 <p>
-                  Kestlo stores a minimal set of operational data inside its private, OS-sandboxed
-                  application directories on your device:
+                  Kestlo isolates short-lived processing files inside private subdirectories of its
+                  OS-sandboxed <code className="mono">cacheDir</code>:
                 </p>
 
                 <div className="arch-frame" style={{ padding: '1.25rem', marginBlockStart: 'var(--space-2)' }}>
                   <KeyValueLedger
                     rows={[
                       {
-                        key: 'Appearance setting',
+                        key: 'Active job folders',
                         value: (
                           <span>
-                            Jetpack Preferences DataStore (<code className="mono">kestlo_settings</code>)
-                            stores only your selected appearance mode (<code className="mono">SYSTEM</code>,{' '}
-                            <code className="mono">LIGHT</code>, or <code className="mono">DARK</code>).
+                            Active working folders created inside{' '}
+                            <code className="mono">cacheDir/kestlo_work/</code> during compression,
+                            batch compression, merging, page editing, or resizing are deleted
+                            immediately in a non-cancellable cleanup block when each job finishes,
+                            fails, or is cancelled.
                           </span>
                         ),
                       },
                       {
-                        key: 'Custom presets',
+                        key: 'Scratch input copies',
                         value: (
                           <span>
-                            If you create custom form presets, their specifications (name, region
-                            label, dimensions, KB limits, allowed formats, and notes) are saved
-                            locally in <code className="mono">filesDir/custom_presets.json</code>.
+                            Imported scratch copies of selected input documents are written to{' '}
+                            <code className="mono">cacheDir/kestlo_inputs/</code> (which is excluded
+                            from <code className="mono">FileProvider</code> sharing paths). If an
+                            import fails or exceeds the <code className="mono">250 MB</code>{' '}
+                            streaming ceiling, any partial scratch file is deleted immediately.
                           </span>
                         ),
                       },
                       {
-                        key: 'Recent exports list',
+                        key: 'Temporary staged outputs',
                         value: (
                           <span>
-                            Metadata for up to <strong>30</strong> recent exports (file name, tool
-                            used, MIME type, original/output byte sizes, timestamp, summary note, and
-                            optional cached share path) is stored locally in{' '}
-                            <code className="mono">filesDir/recent_exports.json</code> for quick
-                            access in Settings.
+                            Active output files staged for immediate preview, saving, or sharing are
+                            written to <code className="mono">cacheDir/kestlo_exports/</code>.
                           </span>
                         ),
                       },
                       {
-                        key: 'Temporary job cache',
+                        key: '2-hour automatic sweep',
                         value: (
                           <span>
-                            Per-job scratch directories (<code className="mono">cacheDir/kestlo_work/</code>)
-                            are deleted immediately in a non-cancellable cleanup block as soon as a
-                            compression, resize, merge, or organize job finishes or is cancelled.
-                          </span>
-                        ),
-                      },
-                      {
-                        key: 'Staged share cache',
-                        value: (
-                          <span>
-                            Staged export copies (<code className="mono">cacheDir/kestlo_exports/</code>)
-                            and any orphaned scratch files older than <strong>2 hours</strong> are
-                            automatically swept and deleted during storage refresh and app lifecycle
-                            cleanup.
+                            Imported scratch inputs (<code className="mono">cacheDir/kestlo_inputs/</code>),
+                            temporary staged outputs (<code className="mono">cacheDir/kestlo_exports/</code>),
+                            and any orphaned job folders older than <strong>2 hours</strong> expire
+                            and are deleted automatically whenever Kestlo starts or returns to the
+                            foreground, and can be cleared immediately at any time via{' '}
+                            <strong>Settings → Local workspace → Clear temporary cache</strong>.
                           </span>
                         ),
                       },
@@ -237,89 +259,166 @@ export function KestloPrivacyPage() {
                 </div>
               </section>
 
-              <section id="libraries" className="legal-clause">
-                <h2>5. Bundled libraries & SDK audit</h2>
+              <section id="persistent-storage" className="legal-clause">
+                <h2>5. Persistent local storage &amp; retained export copies</h2>
                 <p>
-                  Kestlo embeds <strong>zero</strong> advertising SDKs, analytics SDKs (such as
-                  Firebase Analytics or Mixpanel), crash-reporting services (such as Crashlytics or
-                  Sentry), remote configuration clients, or network HTTP libraries.
+                  Android cloud auto-backup and device-transfer extraction are disabled for Kestlo.
+                  Unlike the 2-hour temporary <code className="mono">cacheDir</code> workspace, the
+                  following records remain stored privately inside Kestlo’s on-device application
+                  storage (<code className="mono">filesDir</code> and Jetpack DataStore) until you
+                  delete them:
                 </p>
-                <p>
-                  All bundled open-source libraries run strictly locally within the app’s process:
-                </p>
+
+                <div className="arch-frame" style={{ padding: '1.25rem', marginBlockStart: 'var(--space-2)' }}>
+                  <KeyValueLedger
+                    rows={[
+                      {
+                        key: 'Recent export history',
+                        value: (
+                          <span>
+                            Up to <strong>30</strong> recent export summaries are stored locally in{' '}
+                            <code className="mono">filesDir/recent_exports.json</code>, recording the
+                            entry ID, file name, tool and operation type, file format and MIME type,
+                            original and output byte sizes, PDF page count or image pixel dimensions,
+                            creation timestamp, summary note, and file reference (external saved URI
+                            or internal retained file path).
+                          </span>
+                        ),
+                      },
+                      {
+                        key: 'Internal retained export copies',
+                        value: (
+                          <span>
+                            When you save a file to an external folder that grants persistent Android
+                            read access, Kestlo stores only a URI link to your chosen file. When you
+                            export via <strong>Share</strong>—or save through a document provider
+                            that does not grant persistent read access—Kestlo retains a private
+                            internal copy in{' '}
+                            <code className="mono">filesDir/kestlo_saved_exports</code> so the
+                            document stays previewable and re-shareable in Recent exports across app
+                            restarts.{' '}
+                            <strong>
+                              These internal copies do not expire automatically after 2 hours.
+                            </strong>
+                          </span>
+                        ),
+                      },
+                      {
+                        key: 'Custom presets',
+                        value: (
+                          <span>
+                            Custom form presets you create (name, category/region label, target
+                            dimensions, KB limits, allowed formats, and notes) are saved locally in{' '}
+                            <code className="mono">filesDir/custom_presets.json</code>.
+                          </span>
+                        ),
+                      },
+                      {
+                        key: 'Default filename prefix & appearance',
+                        value: (
+                          <span>
+                            Jetpack Preferences DataStore (<code className="mono">kestlo_settings</code>)
+                            stores only your optional <strong>default filename prefix</strong> (
+                            <code className="mono">default_export_prefix</code>, defaulting to{' '}
+                            <code className="mono">Kestlo</code>). Kestlo uses its permanent{' '}
+                            <strong>Obsidian Dark</strong> appearance and stores no theme-selection
+                            preference.
+                          </span>
+                        ),
+                      },
+                    ]}
+                  />
+                </div>
+              </section>
+
+              <section id="controls" className="legal-clause">
+                <h2>6. Deleting your local data &amp; retained copies</h2>
+                <p>All local records stay under your direct control on your device:</p>
                 <ul className="legal-list">
                   <li>
-                    <strong>AndroidX Jetpack & Material 3 Compose</strong> (Core, Lifecycle,
-                    Activity, Compose UI, Navigation, DataStore Preferences, ExifInterface — Apache
-                    License 2.0) for local user interface, EXIF orientation reading, and local
-                    preferences.
+                    Tap <strong>Clear temporary cache</strong> in{' '}
+                    <strong>Settings → Local workspace</strong> to immediately remove temporary
+                    scratch inputs and staged cache files in <code className="mono">cacheDir</code>.
                   </li>
                   <li>
-                    <strong>Kotlin Coroutines & Kotlinx Serialization JSON</strong> (Apache License
-                    2.0) for local concurrency and local preset/history JSON serialization.
+                    Tap <strong>Delete internal copies</strong> in{' '}
+                    <strong>Settings → Local workspace</strong> (shown whenever internal shared
+                    copies exist) to permanently delete private retained copies in{' '}
+                    <code className="mono">filesDir/kestlo_saved_exports</code> without affecting
+                    your original source documents or files saved to external folders (such as{' '}
+                    <code className="mono">Downloads</code>).
                   </li>
                   <li>
-                    <strong>Apache PDFBox-Android</strong> (
-                    <code className="mono">com.tom-roush:pdfbox-android</code> — Apache License 2.0,
-                    including transitive Bouncy Castle cryptographic APIs under MIT-style license)
-                    for local PDF structure parsing, image stream re-encoding, merging, page
-                    manipulation, and local password-protection detection.
+                    Tap <strong>Remove from list</strong> on an individual entry or{' '}
+                    <strong>Clear list</strong> under <strong>Recent exports</strong> in Settings to
+                    erase export history metadata (<code className="mono">recent_exports.json</code>)
+                    without deleting your externally saved files.
                   </li>
                   <li>
-                    <strong>Bundled static fonts</strong> (<em>Instrument Sans</em> and{' '}
-                    <em>IBM Plex Mono</em> — SIL Open Font License 1.1) packaged directly inside{' '}
-                    <code className="mono">res/font/</code> with zero network font provider calls.
+                    Edit or delete custom presets directly in the <strong>Presets</strong> screen, or
+                    clear app storage / uninstall Kestlo in Android system settings to erase all
+                    local app data, preferences, custom presets, and retained internal copies.
                   </li>
                 </ul>
               </section>
 
-              <section id="distribution" className="legal-clause">
-                <h2>6. App store distribution</h2>
+              <section id="libraries-families" className="legal-clause">
+                <h2>7. Bundled libraries, Young users &amp; app store distribution</h2>
                 <p>
-                  If you download, purchase, or update Kestlo through an app distribution marketplace
-                  (such as Google Play), the platform operator independently collects and processes
-                  account, transaction, installation, and device diagnostics data as governed by that
-                  marketplace’s own privacy policy and terms. Pevlen does not receive raw personal
-                  documents or in-app usage telemetry from any distribution store.
+                  <strong>Bundled open-source libraries (zero tracking SDKs):</strong> Kestlo embeds{' '}
+                  <strong>zero</strong> advertising, analytics, crash-reporting, remote
+                  configuration, or network client SDKs. All bundled libraries execute locally
+                  inside the app process: AndroidX Jetpack &amp; Material 3 Compose (including
+                  DataStore Preferences and ExifInterface, Apache 2.0), Kotlin Coroutines &amp;
+                  Kotlinx Serialization JSON (Apache 2.0), Apache PDFBox-Android (
+                  <code className="mono">com.tom-roush:pdfbox-android</code>, Apache 2.0, with
+                  transitive Bouncy Castle APIs under MIT-style license), and bundled static{' '}
+                  <em>Instrument Sans</em> and <em>IBM Plex Mono</em> fonts (SIL Open Font License
+                  1.1) in <code className="mono">res/font/</code>.
+                </p>
+                <p>
+                  <strong>Young users &amp; Families privacy:</strong> Kestlo is a general document
+                  utility suitable for adults and teenage students (ages 16–17 and 18+). Kestlo
+                  operates identically for all users and does not collect or transmit personal
+                  information or persistent identifiers off-device.
+                </p>
+                <p>
+                  <strong>App store distribution:</strong> If you download or update Kestlo through
+                  an app marketplace such as Google Play, the marketplace operator independently
+                  processes account, installation, and platform diagnostic data under its own
+                  privacy policy and terms. {COMPANY.wordmark} does not receive your documents or
+                  in-app usage telemetry from any distribution store.
                 </p>
               </section>
 
-              <section id="controls-contact" className="legal-clause">
-                <h2>7. User controls, deletion, and contact</h2>
-                <p>You retain direct control over all local data inside Kestlo at all times:</p>
-                <ul className="legal-list">
-                  <li>
-                    Use <strong>Clear temporary cache</strong> in Kestlo’s Settings screen to
-                    immediately delete any staged share copies inside{' '}
-                    <code className="mono">cacheDir</code>.
-                  </li>
-                  <li>
-                    Use <strong>Clear list</strong> under Recent exports in Settings to remove local
-                    export history records (<code className="mono">recent_exports.json</code>).
-                  </li>
-                  <li>
-                    Edit or delete any user-created custom template directly from the Presets screen.
-                  </li>
-                  <li>
-                    Clear storage in Android system settings or uninstall Kestlo to permanently
-                    remove all app-private preferences, custom presets, and cached files (files you
-                    explicitly exported to your chosen device folders via the system save dialog
-                    remain under your control in your device’s Files app).
-                  </li>
-                </ul>
-                <p>
-                  Questions regarding Kestlo’s privacy architecture can be directed through{' '}
-                  {COMPANY.contact.email ? (
-                    <a href={`mailto:${COMPANY.contact.email}`} className="inline-link mono">
-                      {COMPANY.contact.email}
-                    </a>
-                  ) : (
-                    <AppLink to="/contact" className="inline-link">
-                      the PEVLEN Contact page
-                    </AppLink>
-                  )}
-                  .
-                </p>
+              <section id="contact" className="legal-clause">
+                <h2>8. Contact &amp; canonical policy URL</h2>
+                <div className="arch-frame" style={{ padding: '1.25rem' }}>
+                  <KeyValueLedger
+                    rows={[
+                      { key: 'Developer', value: COMPANY.wordmark },
+                      { key: 'Application', value: KESTLO_EFFECTIVE_VERSION },
+                      { key: 'Effective date', value: KESTLO_PRIVACY_EFFECTIVE_DATE },
+                      {
+                        key: 'Contact email',
+                        value: (
+                          <a href={`mailto:${contactEmail}`} className="inline-link mono">
+                            <IconMail size={14} />
+                            <span>{contactEmail}</span>
+                          </a>
+                        ),
+                      },
+                      {
+                        key: 'Canonical URL',
+                        value: (
+                          <span className="mono" style={{ fontSize: 'var(--text-xs)' }}>
+                            {KESTLO_CANONICAL_PRIVACY_URL}
+                          </span>
+                        ),
+                      },
+                    ]}
+                  />
+                </div>
               </section>
             </div>
           </div>

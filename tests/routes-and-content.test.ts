@@ -120,14 +120,29 @@ describe('SSR Pre-render, Asset Integration & Founder Anonymity Verification', (
     expect(kestloTermsHtml).toContain('https://www.pevlen.com/privacy/kestlo');
   });
 
-  it('maintains source-verified technical disclosures on Kestlo Privacy Policy and ReproPack pages', () => {
+  it('maintains source-verified technical disclosures on Kestlo 1.0.1 Privacy Policy and ReproPack pages', () => {
     const kestloPrivacyHtml = renderRoute('/privacy/kestlo');
-    expect(kestloPrivacyHtml).toContain('com.pevlen.kestlo');
+    expect(kestloPrivacyHtml).toContain('December 28, 2026');
+    expect(kestloPrivacyHtml).toContain('Kestlo 1.0.1 (com.pevlen.kestlo)');
     expect(kestloPrivacyHtml).toContain('android.permission.INTERNET');
     expect(kestloPrivacyHtml).toContain('allowBackup=&quot;false&quot;');
+    expect(kestloPrivacyHtml).toContain('data_extraction_rules.xml');
+    expect(kestloPrivacyHtml).toContain('Obsidian Dark');
+    expect(kestloPrivacyHtml).toContain('stores no theme-selection preference');
+    expect(kestloPrivacyHtml).not.toContain('SYSTEM');
+    expect(kestloPrivacyHtml).toContain('default_export_prefix');
+    expect(kestloPrivacyHtml).toContain('filesDir/kestlo_saved_exports');
+    expect(kestloPrivacyHtml).toContain('do not expire automatically after 2 hours');
+    expect(kestloPrivacyHtml).toContain('Settings → Local workspace');
+    expect(kestloPrivacyHtml).toContain('Delete internal copies');
+    expect(kestloPrivacyHtml).toContain('cacheDir/kestlo_inputs/');
+    expect(kestloPrivacyHtml).toContain('cacheDir/kestlo_work/');
+    expect(kestloPrivacyHtml).toContain('cacheDir/kestlo_exports/');
     expect(kestloPrivacyHtml).toContain('custom_presets.json');
     expect(kestloPrivacyHtml).toContain('recent_exports.json');
     expect(kestloPrivacyHtml).toContain('pdfbox-android');
+    expect(kestloPrivacyHtml).toContain('mailto:pevlen.support@gmail.com');
+    expect(kestloPrivacyHtml).toContain('https://www.pevlen.com/privacy/kestlo');
 
     const repropackHtml = renderRoute('/products/repropack');
     expect(repropackHtml).toContain(PRODUCTS.repropack.name);
